@@ -37,6 +37,7 @@ const pretty=n=>{const b=n.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();r
 function repoInfo(){let o=CONFIG.owner,r=CONFIG.repo;
 if(!o&&/\.github\.io$/.test(location.hostname)){o=location.hostname.split('.')[0];r=location.pathname.split('/')[1]||location.hostname}
 return o&&r?{o,r}:null}
+function base(){const q=location.pathname.split('/').filter(Boolean),u=/\.github\.io$/.test(location.hostname)&&!CONFIG.repo,r=repoInfo();let d=q;if(r&&u&&r.r!=location.hostname)d=q.slice(1);if(d.length&&/\.[a-z0-9]+$/i.test(d[d.length-1]))d=d.slice(0,-1);return d.length?d.join('/')+'/':''}
 async function files(){
 const key='tree-'+location.pathname;
 try{const c=sessionStorage.getItem(key);if(c)return JSON.parse(c)}catch(e){}
@@ -44,7 +45,7 @@ const i=repoInfo();if(!i)throw new Error('repo');
 for(const b of['main','master','HEAD']){
 const res=await fetch(`https://api.github.com/repos/${i.o}/${i.r}/git/trees/${b}?recursive=1`);
 if(!res.ok)continue;
-const j=await res.json(),p=j.tree.filter(x=>x.type=='blob'&&x.path.startsWith('lessons/')).map(x=>x.path);
+const j=await res.json(),p=j.tree.filter(x=>x.type=='blob'&&x.path.startsWith(base()+'lessons/')).map(x=>x.path.slice(base().length));
 try{sessionStorage.setItem(key,JSON.stringify(p))}catch(e){}
 return p}
 throw new Error('api')}
