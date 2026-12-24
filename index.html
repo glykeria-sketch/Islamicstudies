@@ -69,7 +69,7 @@ st.textContent='';
 const pad='lessons/lesson-'+String(n).padStart(2,'0')+'/';
 LV.forEach(l=>{
 const sec=h('div',{className:'sec'}),ul=h('ul');sec.append(h('h2',{},l[1]+' '+l[2]),ul);
-const mine=list.filter(p=>p.startsWith(pad+l[0]+'/')).map(p=>p.slice((pad+l[0]+'/').length)).filter(f=>!f.includes('/')&&!/^(readme\.md|\.gitkeep)$/i.test(f)).sort();
+const mine=list.filter(p=>p.startsWith(pad+l[0]+'/')).map(p=>p.slice((pad+l[0]+'/').length)).filter(f=>!f.includes('/')&&!/^(readme.*\.md|\.gitkeep)$/i.test(f)).sort();
 if(!mine.length)ul.append(h('li',{className:'empty'},'Nothing here yet.'));
 mine.forEach(f=>{
 const path=pad+l[0]+'/'+f,ext=(f.split('.').pop()||'').toLowerCase();
