@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Six Articles of Faith: Practice Lab (Foundation)</title>
+<meta name="claude:search" content="An interactive English vocabulary practice page on the Five Pillars of Islam. Learners choose a level (Foundation, Core or Stretch) and practise with picture matching, listening, spelling, fill-in-the-blank, sentence building, a quiz and speaking cards. It feels like a language-learning app or flashcard game.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f5ef;--card:#fff;--ink:#1d2b2a;--mut:#5d6b69;--acc:#0f766e;--onacc:#fff;--acc2:#e1f1ee;--ok:#15803d;--bad:#b91c1c;--line:#d3d0c5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a19;--card:#1b2625;--ink:#e8efee;--mut:#9fb0ad;--acc:#2dd4bf;--onacc:#06201d;--acc2:#1f3a37;--ok:#4ade80;--bad:#f87171;--line:#31423f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a19;--card:#1b2625;--ink:#e8efee;--mut:#9fb0ad;--acc:#2dd4bf;--onacc:#06201d;--acc2:#1f3a37;--ok:#4ade80;--bad:#f87171;--line:#31423f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0}h2{margin:0 0 4px;font-size:1.2rem}
+.sub,.h,small{color:var(--mut)}.sub{margin:2px 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px}
+button:disabled{opacity:1;color:var(--ink);cursor:default}
+.on,.go{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2>div{display:grid;gap:8px;align-content:start}
+.c{width:100%;min-height:48px;text-align:center}.big{font-size:2rem}
+.ok{border-color:var(--ok)!important;background:var(--acc2)!important}
+.no{border-color:var(--bad)!important}
+.sel{outline:3px solid var(--acc)}
+.fb{min-height:1.5em;font-weight:600}.q{font-size:1.05rem}
+.w{margin:3px}
+#an{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:8px 0}
+input,select{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+input.ok,select.ok{border-color:var(--ok)}input.no,select.no{border-color:var(--bad)}
+.emo{font-size:4rem;text-align:center}
+</style></head><body><main>
+<h1>🕌 The Six Articles of Faith: Practice Lab</h1>
+<p class="sub">Lesson 2. Take your time and use the audio as often as you like.</p>
+<div class="bar" id="lv"></div>
+<div class="bar" id="nav"></div>
+<div class="card"><div id="st"></div></div>
+<p class="sub" id="note"></p>
+</main>
+<script>
+const ART=['Belief in Allah','Angels','Scriptures','Messengers','The Last Day','Divine decree'];
+const T=[
+{e:'🌌',w:'creator',ar:'الخالق',a:0,d:'the one who creates everything',s:'Allah is the ___ of everything.'},
+{e:'1️⃣',w:'oneness',ar:'التوحيد',a:0,d:'the belief that God is one',s:'Tawheed means the ___ of God.'},
+{e:'➕',w:'partner',ar:'الشريك',a:0,d:'someone who shares with another',s:'Allah has no ___.'},
+{e:'🕌',w:'worship',ar:'العبادة',a:0,d:'showing love and obedience to God',s:'Only Allah deserves ___.'},
+{e:'🔆',w:'monotheism',ar:'التوحيد',a:0,d:'belief in one God',s:'Believing in one God is called ___.'},
+{e:'✨',w:'angel',ar:'الملك',a:1,d:'a being created from light who obeys God',s:'An ___ is created from light.'},
+{e:'🌟',w:'light',ar:'النور',a:1,d:'brightness; what angels are created from',s:'Angels are created from ___.'},
+{e:'✅',w:'obey',ar:'يطيع',a:1,d:'to do what you are told',s:'Angels always ___ Allah.'},
+{e:'🌫️',w:'unseen',ar:'الغيب',a:1,d:'what we cannot see',s:'Muslims believe in the ___, such as angels.'},
+{e:'🧰',w:'servants',ar:'عباد',a:1,d:'those who serve and obey',s:'Angels are ___ of God.'},
+{e:'📜',w:'revelation',ar:'الوحي',a:2,d:'God’s message sent to a prophet',s:'Gabriel brought ___ to the prophets.'},
+{e:'📖',w:'scripture',ar:'الكتاب',a:2,d:'a holy book revealed by God',s:'The Torah is a ___ revealed by God.'},
+{e:'🔚',w:'final',ar:'الأخير',a:2,d:'last, with nothing after it',s:'The Qur’an is the ___ revelation.'},
+{e:'🔒',w:'preserved',ar:'محفوظ',a:2,d:'kept safe, without change',s:'Muslims believe the Qur’an is ___ in its original language.'},
+{e:'📕',w:'Torah',ar:'التوراة',a:2,d:'the scripture given to Moses',s:'The ___ was revealed to Moses.'},
+{e:'📘',w:'Gospel',ar:'الإنجيل',a:2,d:'the scripture given to Jesus',s:'The ___ was revealed to Jesus.'},
+{e:'🎶',w:'Psalms',ar:'الزبور',a:2,d:'the scripture given to David',s:'The ___ were revealed to David.'},
+{e:'✉️',w:'messenger',ar:'الرسول',a:3,d:'a person sent by God with a message to people',s:'A ___ is sent by God with a message to people.'},
+{e:'🔔',w:'prophet',ar:'النبي',a:3,d:'a person who receives revelation from God',s:'A ___ receives revelation from God.'},
+{e:'🔏',w:'seal',ar:'خاتم',a:3,d:'the last one, which completes the line',s:'Muhammad is the ___ of the prophets.'},
+{e:'🧭',w:'guide',ar:'يهدي',a:3,d:'to show people the right way',s:'Messengers ___ people to the right way.'},
+{e:'🛡️',w:'infallible',ar:'معصوم',a:3,d:'protected by God from error in delivering the message',s:'Messengers are ___ when they deliver God’s message.'},
+{e:'🌍',w:'nation',ar:'أمة',a:3,d:'a large group of people living together',s:'God sent a messenger to every ___.'},
+{e:'🌅',w:'resurrection',ar:'البعث',a:4,d:'being raised to life again after death',s:'People will be judged after ___.'},
+{e:'⚖️',w:'judgment',ar:'الحساب',a:4,d:'when God judges what people did',s:'On the Day of ___, people will be judged.'},
+{e:'📒',w:'accountable',ar:'مسؤول',a:4,d:'responsible for what you did',s:'On the Last Day, people will be held ___ for their deeds.'},
+{e:'🎁',w:'reward',ar:'الثواب',a:4,d:'something good given for good deeds',s:'A ___ is given for good deeds.'},
+{e:'⛔',w:'punishment',ar:'العقاب',a:4,d:'a penalty for bad deeds',s:'A ___ is given for bad deeds.'},
+{e:'🌳',w:'Paradise',ar:'الجنة',a:4,d:'the garden where believers are rewarded',s:'Believers hope to enter ___.'},
+{e:'🔥',w:'Hellfire',ar:'النار',a:4,d:'the fire of punishment',s:'The place of punishment is called ___.'},
+{e:'♾️',w:'Hereafter',ar:'الآخرة',a:4,d:'life after death',s:'The ___ is life after death.'},
+{e:'🪶',w:'decree',ar:'القدر',a:5,d:'what God has known and willed',s:'Belief in divine ___ is the sixth article of faith.'},
+{e:'🎲',w:'fate',ar:'الجبر',a:5,d:'the idea that everything happens whatever you do',s:'Muslims do not believe in blind ___.'},
+{e:'💡',w:'knowledge',ar:'العلم',a:5,d:'knowing something completely',s:'Allah has complete ___ of everything that happens.'},
+{e:'🎯',w:'will',ar:'الإرادة',a:5,d:'the power to decide and make something happen',s:'Everything happens by God’s knowledge and ___.'},
+{e:'🔀',w:'choice',ar:'الاختيار',a:5,d:'deciding between different options',s:'Humans have a ___ and are responsible for it.'},
+{e:'⛏️',w:'effort',ar:'الجهد',a:5,d:'trying hard to do something',s:'A person must make an ___ and then trust God.'},
+{e:'⏳',w:'patience',ar:'الصبر',a:5,d:'staying calm when things are difficult',s:'We show ___ when difficulties come.'}];
+const S=[["Muslims believe in one God.","Angels are servants of God.","The Qur’an is the final scripture.","God sent messengers to every nation.","People will be judged on the Last Day.","God knows everything.","Gabriel brought revelation to the prophets.","Angels are created from light."],
+["Allah is the only Creator and has no partners.","Angels always obey Allah and cannot be seen.","The Torah, the Gospel, the Psalms, and the Qur’an were revealed by Allah.","Muslims believe in all the prophets without making any distinction.","On the Last Day, people will be held accountable for their deeds.","Everything happens by God’s knowledge and will.","Muhammad is the last prophet and the seal of the prophets.","A scripture is a holy book revealed by God."],
+["Belief in God means believing that He is One, has no partners, and is the Creator of everything.","Although angels are unseen, Muslims believe in them.","The Qur’an is the final revelation, whereas earlier scriptures were changed over time.","The message of all the messengers was the same: to worship one God alone.","Belief in the Last Day includes resurrection, accountability, and reward or punishment.","Divine decree does not mean that people have no choice, because humans are still responsible.","Faith is a closer translation of iman than belief because it includes trust.","Unlike fate, divine decree includes human choice and responsibility."]];
+const Q=[
+[["Which word means ‘a holy book revealed by God’?",["scripture","revelation","resurrection","prediction"]],["What are angels created from?",["light","clay","fire without smoke","water and sand"]],["Which word means ‘to do what you are told’?",["obey","guide","judge","worship"]],["Complete: God ___ everything.",["knows","know","knowing","known"]],["Which is the sixth article of faith?",["divine decree","the Last Day","the messengers","the scriptures"]],["What does ‘the unseen’ mean?",["what we cannot see","what we can touch","what happened long ago","what God has forbidden"]]],
+[["Which phrase best describes ‘resurrection’?",["being raised to life again","being judged for the first time","going to the grave","a reward in Paradise"]],["Which sentence is correct?",["The Torah was revealed to Moses.","The Torah revealed to Moses.","The Torah was reveal to Moses.","The Torah was revealing to Moses."]],["What is the best translation of ‘iman’?",["faith","fate","law","worship"]],["What does ‘seal of the prophets’ mean?",["the last prophet","the first prophet","the greatest scripture","the angel of revelation"]],["Which sentence is correct?",["Muslims believe in angels.","Muslims believe angels.","Muslims believe to angels.","Muslims believe at the angels."]],["Which word means ‘kept safe without change’?",["preserved","accountable","infallible","revelation"]]],
+[["Why is ‘fate’ not a perfect translation of qadar?",["It suggests people have no choice","It only describes events that already happened","It means the same as the Last Day and judgment","It refers only to what happens after death"]],["Why is ‘scriptures’ preferred to ‘books’?",["It shows they are revealed","It shows they are written in Arabic","It means only the Qur’an","It shows they are very old books"]],["Complete: Angels are unseen, ___ Muslims believe in them.",["but","because","so","if"]],["What does ‘infallible’ mean for messengers?",["free from error in the message","able to perform miracles whenever they wish","chosen from among the angels by God","never affected by hunger or illness"]],["Which sentence best explains divine decree?",["God knows and wills, and people still choose","Everything is already fixed, so effort is pointless","God decides without any knowledge of the outcome","People control everything without any help from God"]],["Which shows the right order of events?",["death, resurrection, judgment, reward","resurrection, death, judgment, reward","judgment, death, resurrection, then reward","death, judgment, resurrection, then reward"]]]];
+const TF=[
+[["Angels are created from light.",1],["Muslims believe in one God.",1],["Allah has partners.",0],["We can see angels every day.",0],["The Qur’an is the final scripture.",1],["Gabriel brought revelation to the prophets.",1],["People will be judged on the Last Day.",1],["God sent messengers to only one nation.",0],["Angels are created from mud.",0],["Muhammad is the last prophet.",1]],
+[["Muslims believe that the Torah, the Gospel, and the Psalms were revealed by God.",1],["Muslims believe in some prophets and not in others.",0],["Belief in divine decree means people have no choice.",0],["On the Last Day, people will be held accountable for their actions.",1],["Angels sometimes choose to disobey God.",0],["The Hereafter is life after death.",1],["‘Fate’ and ‘qadar’ mean exactly the same thing.",0],["A person who studies hard and leaves the result to God understands divine decree correctly.",1],["A scripture is a holy book revealed by God.",1],["Resurrection means being raised to life again after death.",1]],
+[["Tawheed includes oneness in lordship, in worship, and in God’s names and attributes.",1],["All the messengers called people to worship one God alone.",1],["Every prophet is a messenger, but not every messenger is a prophet.",0],["‘Faith’ is a closer translation of iman than ‘belief’ because it includes trust.",1],["The Qur’an is the only scripture that Muslims believe was revealed by God.",0],["The Last Day includes resurrection, accountability, and reward or punishment.",1],["Believing in divine decree removes a person’s responsibility.",0],["‘Seal of the prophets’ means that Muhammad is the last prophet.",1],["Angels are unseen, but Muslims still believe in them.",1],["‘Predestination’ is a perfect translation of qadar.",0]]];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),sh=a=>[...a].sort(()=>Math.random()-.5),pick=n=>sh(T).slice(0,n),norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+let L=0,sc=0,tab='match',bi=0;
+const LV=['🌱 Foundation','🌿 Core','🌳 Stretch'];
+const say=(t,r=1)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}catch(e){}};
+const win=()=>{sc++;$('#sc').textContent='⭐ '+sc};
+const sw=(...a)=>a[L];
+const TABS={match:['🧩','Match',match],listen:['🎧','Listen',listen],spell:['✍️','Spell',spell],fill:['📝','Fill',fill],build:['🔤','Build',build],sort:['🗂️','Sort',sort],tf:['✅','True/False',tf],quiz:['❓','Quiz',quiz],speak:['🗣️','Speak',speak]};
+function go(){
+$('#lv').innerHTML=`<b>${LV[L]}</b><b id="sc" style="margin-left:auto">⭐ ${sc}</b>`;
+$('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';go()">${v[0]} ${v[1]}</button>`).join('');
+TABS[tab][2]();
+$('#note').textContent=window.speechSynthesis?'🔊 Audio uses your device’s English voice. Turn your sound on.':'Audio is not supported in this browser, so the listening tasks will be silent.'}
+function match(){
+const it=pick(6),a=it.map((t,i)=>[i,L?(L==1?t.w:t.s):t.e]),b=sh(it.map((t,i)=>[i,L==0?t.w+' <small>'+t.ar+'</small>':L==1?t.d:t.w]));let s=null,n=0;
+$('#st').innerHTML=`<h2>Match</h2><p class="h">${sw('Tap a picture, then its word.','Tap a word, then its meaning.','Tap a sentence, then the word that fits the blank.')}</p><div class="g2"><div>${a.map(x=>`<button class="c ${L?'':'big'}" data-i="${x[0]}" data-s="a">${x[1]}</button>`).join('')}</div><div>${b.map(x=>`<button class="c" data-i="${x[0]}" data-s="b">${x[1]}</button>`).join('')}</div></div><p class="fb" id="m"></p><button class="go" id="nx">New round</button>`;
+$$('.c').forEach(c=>c.onclick=()=>{if(c.disabled)return;
+if(c.dataset.s=='a'){$$('[data-s=a]').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');s=c;return}
+if(!s)return;
+if(s.dataset.i==c.dataset.i){s.disabled=c.disabled=true;s.classList.remove('sel');s.classList.add('ok');c.classList.add('ok');s=null;win();if(++n==6)$('#m').textContent='🎉 All matched!'}
+else{c.classList.add('no');setTimeout(()=>c.classList.remove('no'),500)}});
+$('#nx').onclick=match}
+function listen(){
+const t=pick(1)[0],o=sh([t,...sh(T.filter(x=>x!=t)).slice(0,3)]),txt=sw(t.w,t.d,t.s.replace('___','blank'));
+$('#st').innerHTML=`<h2>Listen</h2><p class="h">${sw('Listen to the word. Choose the picture.','Listen to the meaning. Choose the word.','Listen to the sentence. Choose the word that fits the blank.')}</p><p><button class="go" id="pl">🔊 Play</button> <button id="sl">🐢 Slow</button></p><div class="g2">${o.map(x=>`<button class="c ${L?'':'big'}" data-w="${x.w}">${L?x.w:x.e}</button>`).join('')}</div><p class="fb" id="fb"></p><button class="go" id="nx">Next</button>`;
+$('#pl').onclick=()=>say(txt);$('#sl').onclick=()=>say(txt,.6);
+$$('.c').forEach(c=>c.onclick=()=>{const g=c.dataset.w==t.w;c.classList.add(g?'ok':'no');$('#fb').textContent=g?'✅ Correct!':'❌ Try another one.';if(g){win();$$('.c').forEach(x=>x.disabled=true)}});
+$('#nx').onclick=listen}
+function spell(){
+const t=pick(1)[0],w=t.w,hint=L==0?w[0]+w.slice(1).replace(/[a-z]/gi,' _'):'';
+$('#st').innerHTML=`<h2>Spell it</h2><p class="h">${sw('Listen, look at the picture, and type the word.','Listen and type the word. Look at the picture to help.','Listen to the meaning and type the word.')}</p>${L<2?`<div class="emo">${t.e}</div>`:''}<p style="text-align:center;letter-spacing:2px;font-size:1.3rem">${hint}</p><p><button class="go" id="pl">🔊 Play</button> <button id="sl">🐢 Slow</button></p><p><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here"> <button id="ck">Check</button></p><p class="fb" id="fb"></p><button class="go" id="nx">Next word</button>`;
+const txt=L<2?w:t.d;$('#pl').onclick=()=>say(txt);$('#sl').onclick=()=>say(txt,.6);
+$('#ck').onclick=()=>{const g=norm($('#in').value)==norm(w);$('#fb').textContent=g?'✅ Correct: '+w:'❌ Not yet. Listen again and check the spelling.';if(g)win()};
+$('#nx').onclick=spell}
+function fill(){
+const it=pick(5);
+$('#st').innerHTML=`<h2>Fill in the blank</h2><p class="h">${sw('Choose from three words.','Choose from all the words.','Type the missing word.')}</p>${it.map(t=>{const o=sh([t,...sh(T.filter(x=>x!=t)).slice(0,L==0?2:7)]);return`<p class="q">${t.s.replace('___',L<2?`<select data-a="${t.w}"><option value="">…</option>${o.map(x=>`<option>${x.w}</option>`).join('')}</select>`:`<input data-a="${t.w}" size="11" autocomplete="off" autocapitalize="off">`)}</p>`}).join('')}<p><button class="go" id="ck">Check</button> <span class="fb" id="fb"></span></p><button id="nx">New set</button>`;
+$('#ck').onclick=()=>{let n=0;$$('[data-a]').forEach(x=>{const g=norm(x.value)==norm(x.dataset.a);x.className=g?'ok':'no';n+=g});$('#fb').textContent=n+' / 5';if(n==5)win()};
+$('#nx').onclick=fill}
+function build(){
+const s=S[L][bi++%3],w=sh(s.split(' ').map((x,i)=>[x,i]));let a=[];
+$('#st').innerHTML=`<h2>Build the sentence</h2><p class="h">Tap the words in the right order. Tap a word in your sentence to take it back.</p><div id="an"></div><div id="pw"></div><p><button class="go" id="ck">Check</button> <button id="hr">🔊 Hear it</button> <span class="fb" id="fb"></span></p><button id="nx">Next sentence</button>`;
+const d=()=>{$('#an').innerHTML=a.map(x=>`<button class="w" data-i="${x[1]}">${x[0]}</button>`).join('')||'<small>Your sentence appears here…</small>';
+$('#pw').innerHTML=w.filter(x=>!a.includes(x)).map(x=>`<button class="w" data-i="${x[1]}">${x[0]}</button>`).join('');
+$$('#an button').forEach(b=>b.onclick=()=>{a=a.filter(x=>x[1]!=b.dataset.i);d()});
+$$('#pw button').forEach(b=>b.onclick=()=>{a.push(w.find(x=>x[1]==b.dataset.i));d()})};d();
+$('#ck').onclick=()=>{const g=a.map(x=>x[0]).join(' ')==s;$('#fb').textContent=g?'✅ Perfect!':'❌ Not quite. Check the order.';if(g){win();say(s)}};
+$('#hr').onclick=()=>say(s);$('#nx').onclick=build}
+function quiz(){
+$('#st').innerHTML=`<h2>Quiz</h2><p class="h">Choose the best answer.</p>`+Q[L].map((q,n)=>`<div class="q" style="margin:12px 0"><b>${q[0]}</b><div class="g2" style="margin-top:6px">${sh(q[1]).map(o=>`<button class="c" data-n="${n}" data-r="${o==q[1][0]?1:0}">${o}</button>`).join('')}</div></div>`).join('')+`<p class="fb" id="fb"></p>`;
+$$('.c').forEach(c=>c.onclick=()=>{const g=c.dataset.r==1;c.classList.add(g?'ok':'no');if(g){win();$$('[data-n="'+c.dataset.n+'"]').forEach(x=>x.disabled=true)}else $('#fb').textContent='❌ Try again.'})}
+function speak(){
+const t=pick(1)[0],st=sw(['This is a ___.','It happens when ___.','People do this to ___.'],['It is a time, a person, or an act that ___.','You can see or hear it when ___.','It is different from ___ because ___.'],['Define it in one sentence without saying the word.','Add one example from daily life.','Add a translation trap: ‘It is often translated as ___, but…’']);
+$('#st').innerHTML=`<h2>Speaking card</h2><p class="h">Work with a partner. Describe the picture <b>without saying the word</b>. Your partner guesses.</p><div class="emo">${t.e}</div><p style="text-align:center">Do not say: <b>${t.w}</b></p><p><b>Sentence starters</b></p><ul>${st.map(x=>`<li>${x}</li>`).join('')}</ul><p><button id="rv">Show model answer</button> <button class="go" id="nx">New card</button></p><p class="fb" id="fb"></p>`;
+$('#rv').onclick=()=>{$('#fb').innerHTML=`${t.w} <small>${t.ar}</small>: ${t.d}`;say(t.w+'. '+t.d)};
+$('#nx').onclick=speak}
+function sort(){
+const t=pick(1)[0],txt=sw(t.e+' '+t.w+' <small>'+t.ar+'</small>',t.d,t.s);
+$('#st').innerHTML=`<h2>Which article of faith?</h2><p class="h">${sw('Look at the word. Choose its article of faith.','Read the meaning. Choose its article of faith.','Read the sentence. Choose the article of faith it belongs to.')}</p><p class="q" style="font-size:1.3rem">${txt}</p><div class="g2">${ART.map((a,i)=>`<button class="c" data-i="${i}">${a}</button>`).join('')}</div><p class="fb" id="fb"></p><button class="go" id="nx">Next</button>`;
+$$('.c').forEach(c=>c.onclick=()=>{const g=c.dataset.i==t.a;c.classList.add(g?'ok':'no');$('#fb').textContent=g?'✅ Correct!':'❌ Try another article.';if(g){win();$$('.c').forEach(x=>x.disabled=true)}});
+$('#nx').onclick=sort}
+function tf(){
+const p=TF[L][Math.floor(Math.random()*TF[L].length)];
+$('#st').innerHTML=`<h2>True or False?</h2><p class="h">Is the sentence true according to Islamic belief?</p><p class="q" style="font-size:1.25rem">${p[0]}</p><div class="g2"><button class="c" data-v="1">✅ True</button><button class="c" data-v="0">❌ False</button></div><p class="fb" id="fb"></p><button class="go" id="nx">Next</button>`;
+$$('.c').forEach(c=>c.onclick=()=>{const g=(c.dataset.v==1)==(p[1]==1);c.classList.add(g?'ok':'no');$('#fb').textContent=g?'✅ Correct!':'❌ Not quite. Think again.';if(g){win();$$('.c').forEach(x=>x.disabled=true)}});
+$('#nx').onclick=tf}
+go();
+</script></body></html>
