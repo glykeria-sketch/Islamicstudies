@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking and Writing Lab · Lesson 2</title>
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1d2b2a;--mut:#5d6b69;--acc:#0f766e;--onacc:#fff;--acc2:#e1f1ee;--ok:#15803d;--bad:#b91c1c;--line:#d3d0c5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121a19;--card:#1b2625;--ink:#e8efee;--mut:#9fb0ad;--acc:#2dd4bf;--onacc:#06201d;--acc2:#1f3a37;--ok:#4ade80;--bad:#f87171;--line:#31423f;color-scheme:dark}}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.1rem;margin:0 0 6px}
+.s,small{color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px}
+.on,.go{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:8px}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:110px}
+.q{font-size:1.1rem;font-weight:600}
+.res li{list-style:none;margin:4px 0}.res{padding:0}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.w{display:inline-block;margin:2px 3px;padding:1px 6px;border-radius:6px;background:var(--acc2)}
+.w.ok{border:1px solid var(--ok)}.w.no{border:1px solid var(--bad)}
+audio{width:100%;margin-top:8px}
+</style></head><body><main>
+<h1>🎙️✍️ Speaking and Writing Lab</h1>
+<p class="s">Lesson 2: The Six Articles of Faith. Record your voice or write your answer. The page checks your words and gives you hints.</p>
+<div class="bar" id="lv"></div>
+<div class="bar" id="md"></div>
+<div class="card"><div id="st"></div></div>
+<p class="s">ℹ️ The automatic check looks for key words, length and sentence structure. It cannot judge everything, so share your work with your teacher for full feedback. The microphone may mis-hear Arabic words, so you can edit the text before checking.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const LV=['🌱 Foundation','🌿 Core','🌳 Stretch'];
+const CN=['because','but','however','although','whereas','while','unlike','so '];
+const SP=[
+[{r:'Muslims believe in one God.'},{r:'Angels are created from light.'},{r:'The Qur’an is the final scripture.'},{r:'Everyone will be judged on the Last Day.'}],
+[{q:'Explain in two or three sentences: What do Muslims believe about angels?',w:15,g:[['light'],['obey','servants'],['unseen','cannot see','gabriel']]},
+{q:'Who are the messengers, and what did they teach?',w:15,g:[['sent','message'],['one god','worship'],['guide','guidance','prophet']]},
+{q:'What will happen on the Last Day?',w:15,g:[['judg'],['accountable','held'],['reward','paradise'],['punishment','hell']]},
+{q:'What do Muslims believe about divine decree?',w:15,g:[['knowledge','knows'],['will'],['choice','choose','responsible']]}],
+[{q:'Explain to a colleague why ‘fate’ is not a perfect translation of qadar.',w:35,cn:1,g:[['choice','free will'],['responsible','responsibility'],['decree'],['fate']]},
+{q:'Explain the difference between a prophet and a messenger.',w:35,cn:1,g:[['messenger'],['prophet'],['sent','message','law']]},
+{q:'Explain what Muslims believe about the earlier scriptures and the Qur’an.',w:35,cn:1,g:[['torah','gospel','psalms','earlier'],['final'],['preserved'],['changed','revealed']]},
+{q:'Explain why Muslims believe in angels even though they cannot see them.',w:35,cn:1,g:[['unseen','cannot see'],['revelation','told'],['light','obey'],['believe']]}]];
+const WR=[
+[{q:'Write 3 or 4 sentences about the six articles of faith. Use at least four of these terms: God, angels, scriptures, messengers, Last Day, decree.',w:25,s:3,n:4,g:[['god','allah'],['angel'],['scripture'],['messenger'],['last day','judgment'],['decree','qadar']],m:'Muslims believe in six articles of faith. They believe in God, His angels, His scriptures, and His messengers. They also believe in the Last Day and in divine decree.'},
+{q:'Write 3 or 4 sentences about angels. Use at least three of these ideas: light, obey, unseen, Gabriel, revelation.',w:25,s:3,n:3,g:[['light'],['obey'],['unseen','cannot see'],['gabriel'],['revelation']],m:'Angels are created from light. They always obey God, and we cannot see them. The angel Gabriel brought revelation to the prophets. Muslims believe in them even though they are unseen.'}],
+[{q:'Describe what happens on the Last Day. Use at least two sequence words (first, then, after that, finally) and the terms resurrection, judgment and accountable.',w:35,s:4,cn:2,c:['first','then','after that','finally','next'],g:[['resurrection','raised'],['judg'],['accountable','held responsible']],m:'First, every person dies. Then all people are raised again in the resurrection. After that, they are judged and held accountable for what they did in this life. Finally, the believers are rewarded in Paradise, while others face punishment.'},
+{q:'Explain what divine decree means. Use because and although (or but), and the terms knowledge, will, choice and responsible.',w:35,s:3,cn:2,c:['because','although','but','whereas','however'],n:3,g:[['knowledge'],['will'],['choice','choose'],['responsible']],m:'Divine decree means that everything happens by God’s knowledge and will. Although God knows what will happen, people still have a choice, because they are responsible for their actions. This is different from fate, but many people confuse the two.'}],
+[{q:'Write a paragraph about two translation traps (for example iman and belief, qadar and fate, kutub and books) and why they matter. Use at least two linking words.',w:80,s:4,cn:2,c:CN,n:4,g:[['faith'],['belief'],['fate'],['decree'],['scripture'],['books'],['translat']],m:'Some terms in the six articles are hard to translate because English words carry different meanings. For example, iman is often translated as belief, but faith is closer, because it includes trust. In the same way, qadar is sometimes translated as fate, whereas divine decree is more accurate, since humans still have a choice. These translation traps matter because a wrong word can give a wrong idea of what Muslims believe. However, when we explain the difference, our English becomes accurate and respectful.'},
+{q:'Compare what Muslims believe about the earlier scriptures and about the Qur’an. Use whereas or however and at least three of: revealed, final, preserved, changed.',w:50,s:3,cn:1,c:CN,n:3,g:[['revealed'],['final'],['preserved'],['changed']],m:'Muslims believe that the Torah, the Gospel, and the Psalms were revealed by Allah. However, they believe that these earlier scriptures were changed over time, whereas the Qur’an is the final revelation and is preserved in its original language, Arabic. For this reason, Muslims believe in all the scriptures but follow the Qur’an.'},
+{q:'Explain why Muslims believe in angels even though they cannot see them. Use because or although and at least two of: unseen, revelation, light, obey.',w:40,s:3,cn:1,c:['because','although','but','whereas','however','even though'],n:2,g:[['unseen','cannot see'],['revelation'],['light'],['obey']],m:'Muslims believe in angels even though they cannot see them, because God told them about angels through revelation. Angels are created from light and always obey God. Although they are unseen, they carry out His commands, such as bringing revelation to the prophets.'}]];
+const AL={zakah:'zakat',zakaat:'zakat',zakkat:'zakat',mecca:'makkah',hajj:'hajj',hodge:'hajj'};
+const toks=s=>(s.toLowerCase().replace(/[’‘]/g,"'").match(/[a-z']+/g)||[]).map(x=>AL[x]||x);
+let L=1,mode='speak',ix=[0,0,0],rec=null,mr=null,chunks=[];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function say(t,r=1){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}catch(e){}}
+function bar(){
+$('#lv').innerHTML=`<b>${LV[L]}</b>`;
+$('#md').innerHTML=[['speak','🎙️ Speaking'],['write','✍️ Writing']].map(x=>`<button class="${x[0]==mode?'on':''}" onclick="mode='${x[0]}';draw()">${x[1]}</button>`).join('')}
+function draw(){bar();stop();mode=='speak'?speak():write()}
+function nextBtn(n){return`<button id="nx">Next prompt</button>`}
+function speak(){
+const arr=SP[L],p=arr[ix[L]%arr.length],read=!!p.r;
+$('#st').innerHTML=`<h2>${read?'Read aloud':'Speak'}</h2><p class="q">${read?p.r:p.q}</p>${read?'<p><button id="hr">🔊 Hear it first</button></p>':''}<p><button class="go" id="rc">🎙️ Start recording</button></p><p class="s" id="sy"></p><textarea id="tr" placeholder="${SR?'Your words will appear here as you speak…':'Voice transcription is not supported in this browser (try Chrome, Edge or Safari). Type what you said here.'}"></textarea><audio id="au" controls hidden></audio><p><button class="go" id="ck">Check my answer</button> <button id="nx">Next prompt</button></p><div id="rs"></div>`;
+if(read)$('#hr').onclick=()=>say(p.r);
+$('#rc').onclick=toggle;
+$('#ck').onclick=()=>{const t=$('#tr').value.trim();if(!t){$('#rs').textContent='Record or type your answer first.';return}read?checkRead(p,t):show(chk(t,p),p)};
+$('#nx').onclick=()=>{ix[L]++;draw()}}
+let on=false;
+function toggle(){on?stop():start()}
+function start(){
+on=true;$('#rc').textContent='⏹ Stop recording';$('#rc').className='rec';$('#sy').textContent='🔴 Recording… speak clearly.';
+if(SR){try{rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';$('#tr').value=t.trim()};
+rec.onerror=()=>{};rec.start()}catch(e){}}
+try{navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{if(!on){s.getTracks().forEach(t=>t.stop());return}
+mr=new MediaRecorder(s);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);
+mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const a=$('#au');if(a){a.src=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));a.hidden=false}};mr.start()}).catch(()=>{$('#sy').textContent='🔴 Recording… (microphone access was not allowed, so playback is off)'})}catch(e){}}
+function stop(){
+if(!on)return;on=false;
+try{rec&&rec.stop()}catch(e){}try{mr&&mr.state!='inactive'&&mr.stop()}catch(e){}
+const b=$('#rc');if(b){b.textContent='🎙️ Record again';b.className='go'}const y=$('#sy');if(y)y.textContent='✅ Recording stopped. Check the text, edit it if needed, then press Check.'}
+function checkRead(p,t){
+const sp=new Set(toks(t)),tw=p.r.split(/\s+/);let f=0;
+const h=tw.map(w=>{const k=toks(w)[0]||'',g=k&&sp.has(k);f+=g;return`<span class="w ${g?'ok':'no'}">${w}</span>`}).join(' ');
+const pc=Math.round(100*f/tw.length);
+$('#rs').innerHTML=`<p>${h}</p><p class="q ${pc>=80?'ok':'no'}">${pc>=80?'✅':'🔁'} ${pc}% of the words were heard</p><p class="s">${pc>=80?'Great reading! Try the next prompt.':'Hear the sentence again, read it slowly, and record once more.'}</p>`}
+function chk(t,p){
+const lo=t.toLowerCase().replace(/[’‘]/g,"'"),wc=toks(t).length,o=[];
+o.push([wc>=p.w,`Length: ${wc} words (aim for ${p.w} or more)`]);
+if(p.s){const ss=(t.match(/[^.!?]+[.!?]+/g)||[]).map(x=>x.trim());o.push([ss.length>=p.s,`Sentences: ${ss.length} (aim for ${p.s} or more)`]);
+const bad=ss.filter(x=>!/^[A-Z]/.test(x)).length;o.push([!bad,bad?`Start every sentence with a capital letter (${bad} to fix)`:'Capital letters at the start of sentences']);}
+const used=p.g.filter(g=>g.some(x=>lo.includes(x))),miss=p.g.filter(g=>!g.some(x=>lo.includes(x))),need=p.n||p.g.length;
+o.push([used.length>=need,`Key terms used: ${used.length} (need ${need}). ${miss.length?'Not used yet: '+miss.map(g=>g[0]).join(', '):'All used'}`]);
+if(p.cn){const c=(p.c||CN).filter(x=>lo.includes(x.trim()));o.push([c.length>=p.cn,`Linking words used: ${c.length} (need ${p.cn}). Try: ${(p.c||CN).slice(0,5).join(', ')}`])}
+return o}
+function show(o,p){
+const ok=o.every(x=>x[0]);
+$('#rs').innerHTML=`<ul class="res">${o.map(x=>`<li class="${x[0]?'ok':'no'}">${x[0]?'✅':'⬜'} ${x[1]}</li>`).join('')}</ul><p class="q ${ok?'ok':'no'}">${ok?'🎉 Excellent! Everything is covered.':'Almost there. Improve the ⬜ items and check again.'}</p>${p.m?'<p><button id="sm">Show a model answer</button></p><div id="mm"></div>':''}`;
+if(p.m)$('#sm').onclick=()=>{$('#mm').innerHTML=`<p class="card">${p.m}</p><button id="hm">🔊 Listen</button>`;$('#hm').onclick=()=>say(p.m,.9)}}
+function write(){
+const arr=WR[L],p=arr[ix[L]%arr.length];
+$('#st').innerHTML=`<h2>Write</h2><p class="q">${p.q}</p><textarea id="tx" placeholder="Write your answer here…"></textarea><p class="s" id="wc">0 words</p><p><button class="go" id="ck">Check my answer</button> <button id="nx">Next prompt</button></p><div id="rs"></div>`;
+$('#tx').oninput=()=>$('#wc').textContent=toks($('#tx').value).length+' words (aim for '+p.w+'+)';
+$('#ck').onclick=()=>{const t=$('#tx').value.trim();if(!t){$('#rs').textContent='Write your answer first.';return}show(chk(t,p),p)};
+$('#nx').onclick=()=>{ix[L]++;draw()}}
+draw();
+</script></body></html>
