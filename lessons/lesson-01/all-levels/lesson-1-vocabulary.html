@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 Vocabulary: The Five Pillars</title>
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1d2b2a;--mut:#5d6b69;--acc:#0f766e;--onacc:#fff;--acc2:#e1f1ee;--line:#d3d0c5;--mark:#fde68a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121a19;--card:#1b2625;--ink:#e8efee;--mut:#9fb0ad;--acc:#2dd4bf;--onacc:#06201d;--acc2:#1f3a37;--line:#31423f;--mark:#5b4a12;color-scheme:dark}}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0}h2{font-size:1.15rem;margin:22px 0 8px;color:var(--acc)}
+.s,small{color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+input[type=search]{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1;min-width:180px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;break-inside:avoid}
+.pic{font-size:2.6rem;text-align:center;line-height:1.1;align-self:start}
+.en{font-weight:700;font-size:1.1rem}
+.ar{font-size:1.25rem;color:var(--acc);font-weight:600}
+.def{background:var(--acc2);border-radius:8px;padding:6px 8px;margin:4px 0;font-size:1.02rem;line-height:1.7}
+.sent{color:var(--ink)}mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+.sp{float:right;padding:1px 8px}
+.study .card:not(.show) .en,.study .card:not(.show) .ar,.study .card:not(.show) .sent{filter:blur(7px);user-select:none}
+@media print{.bar,.sp{display:none}body{background:#fff}.card{border-color:#999}}
+</style></head><body><main>
+<h1>📚 Lesson 1 Vocabulary: The Five Pillars</h1>
+<p class="s">Each word has a picture, its Arabic meaning, and an example sentence. Pictures are symbols only: there are no pictures of Allah, angels, prophets, or messengers.</p>
+<div class="bar"><input type="search" id="q" placeholder="Search a word in English or Arabic…" aria-label="Search"><label><input type="checkbox" id="st"> Study mode</label><button id="pr">🖨️ Print</button><small id="ct"></small></div>
+<p class="s" id="hint" hidden>Study mode: the English is blurred. Tap a card to reveal it.</p>
+<div id="app"></div></main>
+<script>
+const D=[["The basics", "🏛️", "pillar", "الركن", "عمود يقوم عليه البناء، وهنا: أحد الأعمال الخمسة التي يقوم عليها الإسلام", "Islam is built on five pillars."], ["The basics", "✅", "obligatory", "واجب / فرض", "ما يجب على المسلم فعله ولا يجوز له تركه", "Prayer is obligatory for every Muslim."], ["The basics", "🎈", "voluntary", "تطوّع", "ما يفعله الإنسان باختياره دون إلزام ويؤجر عليه", "Extra prayers are voluntary."], ["Testimony of faith", "📜", "testimony of faith", "الشهادة", "إعلان الإنسان أنه لا إله إلا الله وأن محمدًا رسول الله", "A person enters Islam by saying the testimony of faith."], ["Testimony of faith", "📣", "bear witness", "يشهد", "أن يُقرّ الإنسان بالحق ويصرّح به", "I bear witness that there is no god but Allah."], ["Testimony of faith", "⭐", "worthy of worship", "مستحق للعبادة", "من يستحق أن يُعبد وحده", "Only Allah is worthy of worship."], ["Testimony of faith", "🏺", "god / goddess", "إله / إلهة", "المعبود، والإلهة هي المعبودة الأنثى عند بعض الأمم القديمة، والمسلمون يعبدون الله وحده", "Some ancient peoples worshipped many gods and goddesses."], ["Testimony of faith", "✉️", "messenger", "الرسول", "من أرسله الله إلى قوم ليبلّغهم رسالته", "Muhammad is the Messenger of Allah."], ["Testimony of faith", "🔔", "prophet", "النبي", "إنسان اختاره الله وأوحى إليه", "A prophet receives revelation from God."], ["Prayer", "🕌", "prayer", "الصلاة", "عبادة لله بأقوال وأفعال مخصوصة في أوقات محددة", "Muslims offer the ritual prayer five times a day."], ["Prayer", "5️⃣", "five daily prayers", "الصلوات الخمس", "الفجر والظهر والعصر والمغرب والعشاء", "The five daily prayers are Fajr, Dhuhr, Asr, Maghrib, and Isha."], ["Prayer", "📢", "call to prayer", "الأذان", "إعلان دخول وقت الصلاة بألفاظ مخصوصة", "The call to prayer tells people it is time to pray."], ["Prayer", "🧭", "qibla (prayer direction)", "القبلة", "الجهة التي يتجه إليها المصلّون، وهي نحو الكعبة", "Muslims face the qibla when they pray."], ["Prayer", "🔗", "congregation", "الجماعة", "اجتماع المصلّين لأداء الصلاة معًا", "Praying in congregation is strongly encouraged."], ["Prayer", "💭", "supplication", "الدعاء", "سؤال الله وطلب العون منه بكلام من القلب", "Supplication is a personal prayer in your own words."], ["Prayer", "🌅", "dawn", "الفجر", "أول ضوء النهار قبل شروق الشمس", "The first prayer of the day is at dawn."], ["Prayer", "☀️", "noon", "الظهر", "وقت منتصف النهار", "The noon prayer is in the middle of the day."], ["Prayer", "🌤️", "afternoon", "العصر", "الوقت بعد الظهر وقبل غروب الشمس", "The afternoon prayer comes before sunset."], ["Prayer", "🌇", "sunset", "المغرب", "وقت غروب الشمس", "The fast ends at sunset."], ["Prayer", "🌃", "night", "العشاء", "الوقت بعد غروب الشمس وحلول الظلام", "The last prayer of the day is at night."], ["Almsgiving", "💰", "almsgiving (alms)", "الزكاة", "حق واجب في مال معيّن إذا بلغ النصاب وحال عليه الحول، يُعطى لمستحقيه", "Zakat is obligatory almsgiving."], ["Almsgiving", "🎁", "charity (sadaqah)", "الصدقة", "عطاء يُعطى تطوّعًا لمن يحتاج", "Sadaqah is voluntary charity that anyone can give."], ["Almsgiving", "📊", "nisab", "النصاب", "الحد الأدنى من المال الذي تجب فيه الزكاة", "Zakat is due when savings reach the nisab."], ["Almsgiving", "🗓️", "lunar year", "السنة الهجرية (الحول)", "اثنا عشر شهرًا قمريًا", "Savings must be held for one lunar year."], ["Fasting", "🚫", "fasting", "الصوم", "الامتناع عن المفطرات من طلوع الفجر إلى غروب الشمس تعبّدًا لله", "Muslims observe fasting from dawn to sunset in Ramadan."], ["Fasting", "🌙", "Ramadan", "رمضان", "الشهر التاسع من السنة الهجرية، وهو شهر الصيام", "Ramadan is the ninth month of the lunar calendar."], ["Fasting", "⛔", "abstain", "يمتنع", "أن يترك الإنسان فعل شيء", "Muslims abstain from food and drink while fasting."], ["Fasting", "🎯", "intention", "النية", "قصد القلب لفعل العبادة", "The intention makes fasting an act of worship."], ["Fasting", "🥣", "suhoor", "السحور", "الطعام الذي يُؤكل قبل الفجر", "Suhoor is the meal before dawn."], ["Fasting", "🍲", "iftar (break the fast)", "الإفطار", "الطعام الذي يُؤكل عند غروب الشمس لإنهاء الصيام", "We break the fast at sunset with iftar."], ["Fasting", "💡", "God-consciousness", "التقوى", "أن يتّقي الإنسان غضب الله بفعل ما أمر به وترك ما نهى عنه", "Fasting increases God-consciousness."], ["Pilgrimage", "🕋", "pilgrimage", "الحج", "قصد بيت الله الحرام في مكة المكرمة لأداء مناسك مخصوصة في وقت مخصوص", "Hajj is a pilgrimage to Makkah."], ["Pilgrimage", "🧳", "pilgrim", "الحاج", "من يسافر إلى مكة لأداء الحج", "A pilgrim travels to Makkah for Hajj."], ["Pilgrimage", "📍", "Makkah / Mecca", "مكة المكرمة", "المدينة التي فيها الكعبة", "Makkah is also spelled Mecca in English."], ["Pilgrimage", "📆", "Dhul-Hijjah", "ذو الحجة", "الشهر الثاني عشر من السنة الهجرية، وفيه يُؤدّى الحج", "Hajj takes place in Dhul-Hijjah."], ["Pilgrimage", "🛤️", "Umrah", "العمرة", "عبادة في مكة تُؤدّى في أي وقت من السنة، وتسمى الحج الأصغر", "Umrah can be performed at any time of the year."], ["Pilgrimage", "✔️", "able", "القادر / المستطيع", "من يملك الصحة والمال اللازمين للسفر", "Hajj is obligatory for those who are able."]];
+const $=s=>document.querySelector(s);
+const h=(t,a={},x='')=>{const e=document.createElement(t);for(const k in a)e[k]=a[k];if(x)e.textContent=x;return e};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+function sentence(s,term){const p=h('p',{className:'sent'});
+const tr=term.replace(/[()]/g,'/').split('/').map(x=>x.trim()).filter(Boolean);
+for(const t of tr){const i=s.toLowerCase().indexOf(t.toLowerCase());if(i>=0){p.append(s.slice(0,i),h('mark',{},s.slice(i,i+t.length)),s.slice(i+t.length));return p}}
+p.textContent=s;return p}
+function card(x){
+const c=h('article',{className:'card'});
+c.append(h('div',{className:'pic','aria-hidden':'true'},x[1]));
+const b=h('div');
+const en=h('div',{className:'en'},x[2]);const sp=h('button',{className:'sp',title:'Listen',type:'button'},'🔊');
+sp.onclick=e=>{e.stopPropagation();say(x[2]+'. '+x[5])};en.append(sp);
+const ar=h('div',{className:'ar',lang:'ar',dir:'rtl'},x[3]);
+const df=h('div',{className:'def',lang:'ar',dir:'rtl'},x[4]);
+b.append(en,ar,df,sentence(x[5],x[2]));c.append(b);
+c.onclick=()=>c.classList.toggle('show');
+return c}
+function render(){
+const q=$('#q').value.trim().toLowerCase(),app=$('#app');app.textContent='';
+document.body.classList.toggle('study',$('#st').checked);$('#hint').hidden=!$('#st').checked;
+const list=D.filter(x=>!q||x.slice(2).join(' ').toLowerCase().includes(q));
+[...new Set(list.map(x=>x[0]))].forEach(s=>{app.append(h('h2',{},s));const g=h('div',{className:'grid'});list.filter(x=>x[0]==s).forEach(x=>g.append(card(x)));app.append(g)});
+$('#ct').textContent=list.length+' of '+D.length+' words'}
+$('#q').oninput=render;$('#st').onchange=render;$('#pr').onclick=()=>window.print();
+render();
+</script></body></html>
